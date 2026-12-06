@@ -1,0 +1,14 @@
+{
+  "name": "vegetta-vhs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "VEGETTA777 x HONIMER777 · VIDEOCLUB — portafolio fan-made con estética VHS",
+  "type": "module",
+  "scripts": {
+    "covers": "node tools/optimize-covers.mjs",
+    "dev": "node tools/serve.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5"
+  }
+}

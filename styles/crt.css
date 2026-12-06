@@ -1,0 +1,400 @@
+/* ============ Carcasa de la tele ============ */
+.tv {
+  width: 100%;
+}
+.tv__body {
+  background: linear-gradient(180deg, var(--beige-light), var(--beige) 40%, var(--beige-dark));
+  border-radius: 28px 28px 22px 22px;
+  padding: clamp(12px, 3vw, 34px) clamp(12px, 3vw, 34px) 0;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.25),
+    0 0 0 2px var(--beige-edge),
+    0 30px 60px rgba(0, 0, 0, 0.6);
+}
+.tv__bezel {
+  background: #1a1918;
+  border-radius: 22px;
+  padding: clamp(8px, 1.6vw, 18px);
+  box-shadow:
+    inset 0 0 0 3px #2b2927,
+    inset 0 8px 20px rgba(0, 0, 0, 0.8),
+    0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Botonera inferior */
+.tv__panel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(10px, 2vw, 18px);
+  padding: clamp(10px, 2vw, 16px) 4px clamp(12px, 2.4vw, 20px);
+}
+.tv__logo {
+  font-family: var(--font-title);
+  font-size: clamp(11px, 1.6vw, 15px);
+  color: #3a352b;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.tv__logo span {
+  color: var(--vegetta);
+}
+.tv__speaker {
+  flex: 1;
+  min-width: 40px;
+  height: 26px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(90deg, #6d6555 0 3px, transparent 3px 7px);
+  opacity: 0.55;
+}
+.tv__knobs {
+  display: flex;
+  gap: 8px;
+}
+.knob {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: conic-gradient(from 20deg, #5b5446, #a69a7f, #5b5446, #a69a7f, #5b5446);
+  box-shadow: 0 2px 0 var(--beige-edge), inset 0 0 0 3px #e9e1cc;
+}
+.tv__btn {
+  font-family: var(--font-osd);
+  font-size: 18px;
+  min-width: 44px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid #7c725d;
+  background: linear-gradient(#f2ecdd, #cfc4aa);
+  color: #2b2721;
+  box-shadow: 0 3px 0 var(--beige-edge), inset 0 1px 0 #fff;
+  cursor: pointer;
+}
+.tv__btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--beige-edge), inset 0 1px 0 #fff;
+}
+.tv__btn--power {
+  letter-spacing: 0.08em;
+}
+.tv__led {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4a1212;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.tv__led.is-on {
+  background: #ff3b30;
+  box-shadow: 0 0 6px #ff3b30, 0 0 14px rgba(255, 59, 48, 0.6);
+}
+.tv__feet {
+  width: 70%;
+  height: 12px;
+  margin: 0 auto;
+  background: linear-gradient(#4a443a, #2a2620);
+  border-radius: 0 0 12px 12px;
+}
+
+/* ============ Pantalla ============ */
+.screen {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 6% / 8%;
+  overflow: hidden;
+  isolation: isolate;
+  container: screen / inline-size;
+  background: radial-gradient(ellipse at 50% 45%, #1b211d 0%, #0a0d0b 70%, #050605 100%);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.9);
+}
+@media (max-width: 600px) {
+  .screen {
+    aspect-ratio: 4 / 5;
+  }
+}
+.screen[data-state="off"] {
+  cursor: pointer;
+}
+
+.screen__content {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 42%, #142047 0%, #0a1030 55%, #03050f 100%);
+  animation: crt-breathe 5s ease-in-out infinite;
+}
+.screen[data-state="off"] .screen__content {
+  visibility: hidden;
+}
+.screen[data-state="booting"] .screen__content {
+  animation: crt-on 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.screen[data-state="shutting"] .screen__content {
+  animation: crt-off 0.56s ease-in both;
+}
+.screen.is-static .screen__content {
+  animation: tracking 0.12s steps(2) infinite;
+}
+.screen.is-fade .screen__content {
+  animation: soft-fade 0.26s ease-in-out;
+}
+
+@keyframes crt-on {
+  0% { transform: scale(0, 0.004); filter: brightness(6); }
+  30% { transform: scale(1, 0.004); filter: brightness(6); }
+  62% { transform: scale(1, 1); filter: brightness(2.2); }
+  100% { transform: none; filter: none; }
+}
+@keyframes crt-off {
+  0% { transform: none; filter: none; }
+  55% { transform: scale(1, 0.004); filter: brightness(5); }
+  100% { transform: scale(0, 0.004); filter: brightness(9); }
+}
+@keyframes tracking {
+  0% { transform: translate(0.6%, -0.4%) skewX(0.6deg); }
+  100% { transform: translate(-0.8%, 0.5%) skewX(-0.8deg); }
+}
+@keyframes crt-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.96; }
+}
+@keyframes soft-fade {
+  50% { opacity: 0; }
+}
+
+/* Capas de efecto */
+.fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.fx--grain {
+  opacity: 0;
+  mix-blend-mode: overlay;
+  transition: opacity 0.4s;
+}
+.screen:not([data-state="off"]) .fx--grain {
+  opacity: 0.28;
+}
+.fx--static {
+  opacity: 0;
+  z-index: 2;
+}
+.screen.is-static .fx--static {
+  opacity: 0.92;
+}
+.fx--scanlines {
+  z-index: 3;
+  background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px);
+}
+.fx--vignette {
+  z-index: 3;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.7) 100%);
+  box-shadow: inset 0 0 6cqw rgba(0, 0, 0, 0.85);
+}
+.fx--glare {
+  z-index: 4;
+  background:
+    radial-gradient(ellipse at 28% 16%, rgba(255, 255, 255, 0.11), transparent 38%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.06), transparent 35%);
+}
+
+.screen__hint {
+  position: absolute;
+  inset: auto 0 12% 0;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-osd);
+  font-size: clamp(14px, 3cqw, 24px);
+  letter-spacing: 0.2em;
+  color: rgba(124, 255, 107, 0.35);
+  z-index: 5;
+  animation: blink 1.6s steps(1) infinite;
+}
+.screen:not([data-state="off"]) .screen__hint {
+  display: none;
+}
+
+/* ============ OSD (texto de la tele) ============ */
+.osd {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  font-family: var(--font-osd);
+  font-size: clamp(16px, 3.6cqw, 34px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--phosphor);
+  text-shadow:
+    2px 0 rgba(255, 0, 80, 0.45),
+    -2px 0 rgba(0, 220, 255, 0.45),
+    0 0 8px rgba(124, 255, 107, 0.6);
+}
+.osd--tl {
+  top: 6%;
+  left: 7%;
+}
+.osd--tr {
+  top: 6%;
+  right: 7%;
+}
+.osd--bottom {
+  left: 0;
+  right: 0;
+  bottom: 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3em;
+  text-align: center;
+  padding: 0 4%;
+}
+.osd__hint {
+  font-size: 0.55em;
+  opacity: 0.7;
+  letter-spacing: 0.15em;
+}
+.osd__hint--touch {
+  display: none;
+}
+@media (hover: none) {
+  .osd__hint--pointer { display: none; }
+  .osd__hint--touch { display: inline; }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ============ Vídeo VHS ============ */
+.vcr {
+  position: relative;
+  width: 86%;
+  margin-top: 12px;
+  height: clamp(56px, 9vw, 84px);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: clamp(12px, 3vw, 28px);
+  padding: 0 clamp(12px, 3vw, 28px);
+  border-radius: 8px;
+  background: linear-gradient(#2c2b2e, #19181b);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.vcr__slot {
+  height: 30%;
+  border-radius: 3px;
+  background: #050505;
+  box-shadow: inset 0 3px 6px #000, 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.vcr__display {
+  min-width: 9ch;
+  min-height: 1.3em;
+  padding: 2px 10px;
+  border-radius: 4px;
+  background: #08151a;
+  font-family: var(--font-osd);
+  font-size: clamp(18px, 3vw, 28px);
+  text-align: center;
+  color: #5cf0ff;
+  text-shadow: 0 0 6px #5cf0ff;
+}
+.vcr__display.is-blink {
+  animation: blink 1s steps(1) infinite;
+}
+.vcr__label {
+  position: absolute;
+  left: clamp(12px, 3vw, 28px);
+  bottom: 5px;
+  font-family: var(--font-osd);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: #8b8a90;
+}
+
+/* ============ Cinta VHS (horizontal) ============ */
+.tape-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+.tape {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(190px, 30vw, 280px);
+  aspect-ratio: 188 / 104;
+  padding: 6% 6% 0;
+  border-radius: 7px;
+  transform-origin: 50% 100%;
+  background: linear-gradient(#26252a, #111014);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  will-change: transform, opacity;
+}
+.tape__label {
+  position: relative;
+  height: 78%;
+  padding: 5% 6% 0;
+  border-radius: 3px;
+  background: #f4efe2;
+  border-top: 7px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tape__title {
+  font-family: var(--font-hand);
+  font-size: clamp(13px, 2vw, 20px);
+  line-height: 1.05;
+  color: #1d1d1d;
+}
+.tape__ded {
+  font-family: var(--font-hand);
+  font-size: clamp(9px, 1.15vw, 12px);
+  line-height: 1.1;
+  color: #c0186a;
+}
+.tape__window {
+  margin: auto auto 8%;
+  width: 52%;
+  height: 30%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  border-radius: 999px;
+  background: #2e2a26;
+}
+.tape__reel {
+  height: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #eee 0 24%, #3a3530 25% 100%);
+  border: 2px dashed #cfc8b8;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============ Movimiento reducido ============ */
+@media (prefers-reduced-motion: reduce) {
+  .screen__content,
+  .screen[data-state="booting"] .screen__content,
+  .screen[data-state="shutting"] .screen__content,
+  .screen.is-static .screen__content {
+    animation: none;
+  }
+  .screen.is-fade .screen__content {
+    animation: soft-fade 0.26s ease-in-out;
+  }
+  .screen__hint,
+  .vcr__display.is-blink {
+    animation: none;
+  }
+}

@@ -1,0 +1,260 @@
+/* ============ Vistas dentro de la pantalla ============ */
+.view {
+  position: absolute;
+  inset: 0;
+}
+.view[hidden] {
+  display: none;
+}
+
+/* ============ Carrusel 3D ============ */
+.carousel {
+  --case-w: 17cqw;
+  --case-h: calc(var(--case-w) * 1.5);
+  --depth: 4cqw;
+  --radius: 31cqw;
+  position: absolute;
+  inset: 0;
+  perspective: 120cqw;
+  perspective-origin: 50% 42%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@container screen (max-width: 520px) {
+  .carousel {
+    --case-w: 25cqw;
+    --depth: 5cqw;
+    --radius: 40cqw;
+  }
+}
+
+.carousel__ring {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--radius) * -1)) rotateY(var(--ring-rot, 0deg));
+  transition: transform 0.75s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.case {
+  position: absolute;
+  left: calc(var(--case-w) / -2);
+  top: calc(var(--case-h) / -2);
+  width: var(--case-w);
+  height: var(--case-h);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--angle)) translateZ(var(--radius)) rotateY(var(--face, 0deg));
+  transition: transform 0.75s cubic-bezier(0.3, 0.7, 0.2, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.case:focus-visible {
+  outline: none;
+}
+.case:focus-visible .case__front {
+  outline: 3px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+.case__inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.case.is-front .case__inner {
+  transform: translateZ(3cqw) translateY(-1cqw);
+}
+@media (hover: hover) {
+  .case.is-front:hover .case__inner {
+    transform: translateZ(4.5cqw) translateY(-1.6cqw) rotateY(-6deg);
+  }
+}
+
+.case__face {
+  position: absolute;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Portada */
+.case__front {
+  inset: 0;
+  overflow: hidden;
+  border-radius: 0.5cqw;
+  background: #ddd5c0;
+  transform: translateZ(var(--depth));
+}
+.case__front img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+/* Brillo del plástico + sombra de las cintas que no están al frente */
+.case__front::before,
+.case__front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.case__front::before {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.22), transparent 38%, transparent 70%, rgba(255, 255, 255, 0.08));
+}
+.case__front::after {
+  background: #000;
+  opacity: 0.55;
+  transition: opacity 0.5s;
+}
+.case.is-front .case__front::after {
+  opacity: 0;
+}
+
+/* Lomo izquierdo (lleva título; en la última cinta, la dedicatoria) */
+.case__spine,
+.case__side {
+  top: 0;
+  width: var(--depth);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding-bottom: 0.6cqw;
+  background: linear-gradient(90deg, #c9c1ab, #efe9da 30%, #e6dfcc 70%, #c2baa3);
+}
+.case__spine {
+  left: 0;
+  transform-origin: left center;
+  transform: rotateY(-90deg);
+}
+.case__side {
+  right: 0;
+  transform-origin: right center;
+  transform: rotateY(90deg);
+}
+.case__back {
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1cqw;
+  padding: 1.4cqw 1.2cqw;
+  transform: rotateY(180deg);
+  border-radius: 0.5cqw;
+  background-color: #1a1720;
+  background-size: 260%;
+  background-position: 30% 60%;
+  box-shadow: inset 0 0 0 0.5cqw #e9e2cf;
+}
+.case__back::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 8, 14, 0.55), rgba(10, 8, 14, 0.85));
+}
+.back__title,
+.back__text {
+  position: relative;
+}
+.back__title {
+  font-family: var(--font-title);
+  font-size: calc(var(--case-w) * 0.09);
+  line-height: 1;
+  color: var(--accent);
+}
+/* Líneas de "texto" de la sinopsis */
+.back__text {
+  flex: 1;
+  max-height: 45%;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0 0.35cqw, transparent 0.35cqw 1.1cqw);
+  -webkit-mask: linear-gradient(90deg, #000 70%, transparent);
+  mask: linear-gradient(90deg, #000 70%, transparent);
+}
+
+.spine__band {
+  flex: none;
+  width: 100%;
+  height: 20%;
+  background: var(--accent);
+}
+.spine__title {
+  margin-top: 0.6cqw;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  font-family: var(--font-title);
+  font-size: calc(var(--depth) * 0.36);
+  line-height: 1;
+  color: #232020;
+}
+.spine__num {
+  margin-top: auto;
+  font-family: var(--font-osd);
+  font-size: calc(var(--depth) * 0.4);
+  color: #5a554a;
+}
+/* Etiqueta escrita a mano: la dedicatoria */
+.spine__ded {
+  margin-top: auto;
+  max-height: 58%;
+  padding: 0.35cqw 0.1cqw;
+  writing-mode: vertical-rl;
+  font-family: var(--font-hand);
+  font-size: calc(var(--depth) * 0.24);
+  line-height: 1.15;
+  text-align: center;
+  color: #c0186a;
+  background: #fffbe6;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  transform: rotate(-1.5deg);
+}
+
+/* ============ Flechas ============ */
+.nav {
+  position: absolute;
+  z-index: 7;
+  top: 46%;
+  translate: 0 -50%;
+  width: clamp(36px, 7cqw, 56px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--phosphor);
+  font-family: var(--font-osd);
+  font-size: clamp(18px, 3.6cqw, 32px);
+  text-shadow: 0 0 6px rgba(124, 255, 107, 0.7);
+  cursor: pointer;
+}
+.nav:hover {
+  background: var(--phosphor);
+  color: #041004;
+  text-shadow: none;
+}
+.nav--prev {
+  left: 4%;
+}
+.nav--next {
+  right: 4%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel__ring,
+  .case,
+  .case__inner {
+    transition-duration: 0.01s;
+  }
+}

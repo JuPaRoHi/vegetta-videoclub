@@ -1,0 +1,150 @@
+/* ============ Ficha de la serie (dentro de la pantalla) ============ */
+.view--ficha {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  align-items: center;
+  gap: 4.5cqw;
+  padding: 12% 8% 8%;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--phosphor) transparent;
+}
+.view--ficha[hidden] {
+  display: none;
+}
+
+.ficha__cover {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 0.8cqw;
+  transform: rotate(-2deg);
+  box-shadow: 0 0 0 0.4cqw rgba(255, 255, 255, 0.08), 0 2cqw 4cqw rgba(0, 0, 0, 0.6);
+}
+
+.ficha__info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqw;
+}
+.ficha__channel {
+  margin: 0;
+  font-family: var(--font-osd);
+  font-size: clamp(14px, 2.8cqw, 26px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--phosphor);
+}
+.ficha__title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(20px, 5cqw, 46px);
+  line-height: 1.02;
+  color: #fff;
+  text-shadow: 0.35cqw 0.35cqw 0 var(--accent);
+}
+.ficha__meta {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3cqw 2cqw;
+  font-family: var(--font-osd);
+  font-size: clamp(15px, 2.6cqw, 24px);
+}
+.ficha__meta dt {
+  color: rgba(124, 255, 107, 0.75);
+}
+.ficha__meta dd {
+  margin: 0;
+  color: #ecedf3;
+}
+.ficha__meta .is-tbd {
+  color: #7c8199;
+}
+.ficha__synopsis {
+  margin: 0;
+  max-width: 46ch;
+  font-size: clamp(13px, 2.1cqw, 18px);
+  line-height: 1.45;
+  color: #d9dbe6;
+}
+.ficha__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6cqw;
+  margin-top: 0.6cqw;
+}
+
+.btn-osd {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.4em 0.9em;
+  border: 2px solid var(--phosphor);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.4);
+  color: var(--phosphor);
+  font-family: var(--font-osd);
+  font-size: clamp(17px, 2.8cqw, 26px);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-osd:hover {
+  background: rgba(124, 255, 107, 0.15);
+}
+.btn-osd--primary {
+  background: var(--phosphor);
+  color: #041004;
+}
+.btn-osd--primary:hover {
+  background: #a6ff99;
+}
+
+/* Móvil: portada pequeña junto al título; datos, sinopsis y botones debajo */
+@container screen (max-width: 520px) {
+  .view--ficha {
+    grid-template-columns: 26% 1fr;
+    grid-template-rows: auto auto;
+    align-content: center;
+    align-items: end;
+    gap: 2cqw 4cqw;
+    padding: 18% 6% 4%;
+  }
+  .ficha__info {
+    display: contents;
+  }
+  .ficha__cover {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+  .ficha__channel {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 14px;
+  }
+  .ficha__title {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    font-size: clamp(18px, 6.4cqw, 28px);
+  }
+  .ficha__meta,
+  .ficha__synopsis,
+  .ficha__actions {
+    grid-column: 1 / -1;
+  }
+  .ficha__meta {
+    font-size: 15px;
+  }
+  .ficha__synopsis {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .btn-osd {
+    font-size: 17px;
+  }
+}

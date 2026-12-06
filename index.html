@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VEGETTA777 x HONIMER777 · VIDEOCLUB</title>
+  <meta name="description" content="Videoclub fan-made de las series de Minecraft de Vegetta777: elige una cinta VHS y dale al play.">
+  <meta name="theme-color" content="#120e16">
+  <meta property="og:title" content="VEGETTA777 x HONIMER777 · VIDEOCLUB">
+  <meta property="og:description" content="Elige una cinta VHS de las series de Minecraft de Vegetta777 y dale al play.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='7' width='30' height='18' rx='3' fill='%23161419'/%3E%3Crect x='4' y='9' width='24' height='9' rx='1' fill='%23f4efe2'/%3E%3Crect x='4' y='9' width='24' height='3' fill='%238a3ffc'/%3E%3Ccircle cx='11' cy='21' r='2.5' fill='%23f4efe2'/%3E%3Ccircle cx='21' cy='21' r='2.5' fill='%23f4efe2'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Monoton&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&family=VT323&display=swap">
+
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/crt.css">
+  <link rel="stylesheet" href="styles/carousel.css">
+  <link rel="stylesheet" href="styles/ficha.css">
+</head>
+<body>
+  <div class="room" aria-hidden="true"></div>
+
+  <header class="sign">
+    <h1>
+      <span class="sign__brand">VEGETTA777 <i>x</i> HONIMER777</span>
+      <span class="sign__club">VIDEOCLUB</span>
+    </h1>
+  </header>
+
+  <main class="stage">
+    <!-- ============ TELE CRT ============ -->
+    <div class="tv">
+      <div class="tv__body">
+        <div class="tv__bezel">
+          <div class="screen" id="screen" data-state="off">
+
+            <div class="screen__content">
+              <div class="osd osd--tl" id="osdChannel">AV-1</div>
+              <div class="osd osd--tr" id="osdClock" aria-hidden="true"></div>
+
+              <!-- Vista 1: carrusel de cintas -->
+              <section class="view view--carousel" id="viewCarousel" aria-label="Estantería de cintas VHS">
+                <div class="carousel" id="carousel">
+                  <div class="carousel__ring" id="ring"></div>
+                </div>
+                <button class="nav nav--prev" id="prev" type="button" aria-label="Cinta anterior">◀</button>
+                <button class="nav nav--next" id="next" type="button" aria-label="Cinta siguiente">▶</button>
+                <div class="osd osd--bottom">
+                  <span id="osdTitle" aria-live="polite"></span>
+                  <small class="osd__hint osd__hint--pointer">◀ ▶ ELEGIR · ENTER REPRODUCIR</small>
+                  <small class="osd__hint osd__hint--touch">DESLIZA · TOCA LA CINTA</small>
+                </div>
+              </section>
+
+              <!-- Vista 2: ficha de la serie -->
+              <section class="view view--ficha" id="viewFicha" aria-labelledby="fichaTitle" hidden>
+                <img class="ficha__cover" id="fichaCover" alt="">
+                <div class="ficha__info">
+                  <p class="ficha__channel" id="fichaChannel"></p>
+                  <h2 class="ficha__title" id="fichaTitle"></h2>
+                  <dl class="ficha__meta" id="fichaMeta"></dl>
+                  <p class="ficha__synopsis" id="fichaSynopsis"></p>
+                  <div class="ficha__actions">
+                    <a class="btn-osd btn-osd--primary" id="fichaPlay" href="#" target="_blank" rel="noopener">▶ VER EN YOUTUBE</a>
+                    <button class="btn-osd" id="ejectBtn" type="button">⏏ EJECT</button>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <canvas class="fx fx--grain" id="grain" aria-hidden="true"></canvas>
+            <canvas class="fx fx--static" id="static" aria-hidden="true"></canvas>
+            <div class="fx fx--scanlines" aria-hidden="true"></div>
+            <div class="fx fx--vignette" aria-hidden="true"></div>
+            <div class="fx fx--glare" aria-hidden="true"></div>
+            <p class="screen__hint" aria-hidden="true">PULSA POWER</p>
+          </div>
+        </div>
+
+        <div class="tv__panel">
+          <div class="tv__logo">VEGETTA777 <span>x</span> HONIMER777</div>
+          <div class="tv__speaker" aria-hidden="true"></div>
+          <div class="tv__knobs" aria-hidden="true"><span class="knob"></span><span class="knob"></span></div>
+          <button class="tv__btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Activar sonido">🔇</button>
+          <button class="tv__btn tv__btn--power" id="powerBtn" type="button" aria-pressed="false">⏻ POWER</button>
+          <span class="tv__led" id="led" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="tv__feet" aria-hidden="true"></div>
+    </div>
+
+    <!-- ============ VÍDEO VHS ============ -->
+    <div class="vcr" aria-hidden="true">
+      <div class="vcr__slot" id="vcrSlot"></div>
+      <div class="vcr__display" id="vcrDisplay"></div>
+      <span class="vcr__label">HI-FI STEREO · VIDEO CASSETTE RECORDER</span>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Proyecto fan no oficial. Vegetta777 y Minecraft pertenecen a sus respectivos dueños. Portadas ilustradas con IA.</p>
+  </footer>
+
+  <div class="tape-layer" id="tapeLayer" aria-hidden="true"></div>
+
+  <script src="scripts/data.js"></script>
+  <script src="scripts/sound.js"></script>
+  <script src="scripts/effects.js"></script>
+  <script src="scripts/carousel.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+node_modules/
+# Originales de Masonry (pesados); la web usa assets/covers/web/
+assets/covers/*.png
