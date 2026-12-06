@@ -25,6 +25,7 @@
     osdChannel: $("#osdChannel"),
     osdClock: $("#osdClock"),
     osdTitle: $("#osdTitle"),
+    osdDedication: $("#osdDedication"),
     viewCarousel: $("#viewCarousel"),
     viewFicha: $("#viewFicha"),
     fichaCover: $("#fichaCover"),
@@ -58,6 +59,10 @@
   /* ---------- OSD y vídeo ---------- */
   function showTitle(i) {
     el.osdTitle.textContent = `CH ${pad(i + 1)} · ${series[i].titulo}`;
+    // Dedicatoria escrita a mano cuando la última cinta está al frente
+    const isLast = i === LAST;
+    el.osdDedication.textContent = isLast ? DEDICATORIA : "";
+    el.osdDedication.classList.toggle("is-visible", isLast);
   }
   function setVcr(text, blink = false) {
     el.vcrDisplay.textContent = text;
